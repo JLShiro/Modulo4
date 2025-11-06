@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -22,7 +23,7 @@ namespace Modulo4
         {
             pnlDatos.Left = this.Width / 2 - pnlDatos.Width / 2;
             dgvVentas.Left = this.Width / 2 - dgvVentas.Width / 2;
-            NpgsqlDataAdapter dataAdapter;
+            SqlDataAdapter dataAdapter;
             DataTable dt = new DataTable();
             using (ConexionBD conexion = new ConexionBD())
             {
@@ -31,13 +32,13 @@ namespace Modulo4
                 {
                     try
                     {
-                        string sql = "select employee_id, concat(first_name,' ',last_name) as nombre from employees";
-                        dataAdapter = new NpgsqlDataAdapter(sql, conexion.getMiConexion());
+                        string sql = "select EmployeeID, concat(FirstName,' ',LastName) as nombre from Employees";
+                        dataAdapter = new SqlDataAdapter(sql, conexion.getMiConexion());
                         dataAdapter.Fill(dt);
                         if (dt.Rows.Count > 0)
                         {
                             cboEmpleados.DataSource = dt;
-                            cboEmpleados.ValueMember = "employee_id";
+                            cboEmpleados.ValueMember = "EmployeeID";
                             cboEmpleados.DisplayMember = "nombre";
                         }
                         else
@@ -68,11 +69,11 @@ namespace Modulo4
                 try
                 {
                     conexion.conectar();
-                    string query = "select * from fn_ordenesatendidas (@idEmpleado)";
-                    using (NpgsqlCommand cmd = new NpgsqlCommand(query, conexion.getMiConexion()))
+                    string query = "SELECT concat(b.FirstName, ' ', b.LastName) AS nombre,\r\nb.EmployeeID AS employeeid,\r\na.OrderID AS orderid,\r\nc.CompanyName AS companyname \r\nFROM orders a\r\nINNER JOIN Employees b ON a.EmployeeID = b.EmployeeID\r\nINNER JOIN Customers c ON c.CustomerID = a.CustomerID\r\nWHERE a.EmployeeID = @IDEmpleado;";
+                    using (SqlCommand cmd = new SqlCommand(query, conexion.getMiConexion()))
                     {
-                        cmd.Parameters.AddWithValue("idEmpleado", cboEmpleados.SelectedValue);
-                        using (NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(cmd))
+                        cmd.Parameters.AddWithValue("IDEmpleado", cboEmpleados.SelectedValue);
+                        using (SqlDataAdapter dataAdapter = new SqlDataAdapter(cmd))
                         {
                             dataAdapter.Fill(dt);
                             if (dt.Rows.Count > 0)

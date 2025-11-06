@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using Npgsql;
+//using Npgsql;
 
 namespace Modulo4
 {
@@ -17,9 +18,9 @@ namespace Modulo4
         private string usuario ;
         private string contra ;
         private string puerto ;
-        private NpgsqlConnection miConexion;
+        private SqlConnection miConexion;
 
-        public NpgsqlConnection getMiConexion()
+        public SqlConnection getMiConexion()
         {
             return miConexion;
         }
@@ -29,8 +30,10 @@ namespace Modulo4
         {
             string cadenaConexion = "";
             lecturaXML();
-            cadenaConexion = $"Host={servidor};Port={puerto};Database={baseDatos};Username={usuario};Password={contra}";
-            miConexion= new NpgsqlConnection(cadenaConexion);
+            //cadenaConexion = $"Host={servidor};Port={puerto};Database={baseDatos};Username={usuario};Password={contra}";
+            //miConexion= new NpgsqlConnection(cadenaConexion);
+            cadenaConexion = $"Server={servidor};Database={baseDatos};User Id={usuario};Password={contra};";
+            miConexion = new SqlConnection(cadenaConexion);
             miConexion.Open();
         }
 
@@ -57,7 +60,7 @@ namespace Modulo4
 
         private string decode64(string str)
         {
-            return Encoding.UTF8.GetString(Convert.FromBase64String(str));
+            return str;
         }
 
         public void Dispose()

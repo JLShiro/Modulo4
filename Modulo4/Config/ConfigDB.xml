@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <config>
-	<host>bG9jYWxob3N0</host>
+	<host>DESKTOP-LRKAG22</host>
 	<puerto>NTQzMg==</puerto>
-	<dbname>bm9ydGh3aW5k</dbname>
-	<usuario>cG9zdGdyZXM=</usuario>
-	<password>MTIzNDU=</password>
+	<dbname>northwind</dbname>
+	<usuario>sa</usuario>
+	<password>magnetric2003</password>
 </config>

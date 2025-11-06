@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -27,7 +28,7 @@ namespace Modulo4
                     try
                     {
                         conexion.conectar();
-                        using (NpgsqlCommand cmd = new NpgsqlCommand("sp_insertarempleado", conexion.getMiConexion()))
+                        using (SqlCommand cmd = new SqlCommand("sp_insertarempleado", conexion.getMiConexion()))
                         {
                             cmd.CommandType = CommandType.StoredProcedure;
                             cmd.Parameters.AddWithValue("nombre", txtNom.Text);
